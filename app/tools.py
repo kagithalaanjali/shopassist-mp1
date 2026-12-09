@@ -122,9 +122,8 @@ def get_delivery_estimate(
     # Validate delivery speed
     if not isinstance(speed, str) or speed not in {"standard", "express"}:
         raise ValueError(
-            f"Invalid speed: {speed!r}. "
-            "Allowed values are: standard, express"
-        )
+        f"speed must be 'standard' or 'express', got {speed!r}"
+    )
 
     metro = pincode[:2] in METRO_PREFIXES
 
@@ -180,12 +179,11 @@ def check_return_eligibility(
     """
     # Find the order
     o = _find(order_id)
+    
     if not isinstance(reason, str) or reason not in REASONS:
-        allowed = ", ".join(sorted(REASONS))
         raise ValueError(
-            f"Invalid return reason: {reason!r}. "
-            f"Allowed values are: {allowed}"
-        )
+        f"reason must be one of {sorted(REASONS)}, got {reason!r}"
+    )
 
     # Rule 1: Order has not been delivered
     if o["status"] != "delivered":
